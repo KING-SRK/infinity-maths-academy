@@ -163,7 +163,7 @@
 /* ---------- Tablet ---------- */
 @media (max-width: 768px) {
   .category-section {
-    padding: 60px 18px;
+    padding: 60px 0;
   }
 
   .category-header p {

@@ -289,7 +289,7 @@
 /* ---------- Mobile ---------- */
 @media (max-width: 600px) {
   .id-card-section {
-    padding: 70px 18px;
+    padding: 70px 0;
   }
 
   .id-card-left h2 {
