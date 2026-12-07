@@ -6,15 +6,20 @@
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-body {
-  background-color: #fff;
-  overflow-x: hidden;
+html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
 }
 
+body {
+  background-color: #fff;
+  overflow-x: hidden;
+  color: #333;
+}
+
 .container {
-  width: 90%;
+  width: 92%;
+  max-width: 1280px;
   margin: 0 auto;
 }
 
@@ -24,44 +29,52 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 5%;
-  background: #fff;
+  padding: 14px 4%;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
   position: sticky;
   top: 0;
-  z-index: 3000; /* লোগো আর হেডারকে সবার উপরে রাখার জন্য */
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-  gap: 20px;
+  z-index: 3000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  border-radius: 0 0 20px 20px;
+  gap: 16px;
 }
 
 .logo {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   position: relative;
-  z-index: 3100; /* মেনুর উপরে লোগো দেখাবে */
+  z-index: 3100;
 }
 
 .logo img {
-  width: 50px;
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .logo span {
-  font-size: 20px;
-  font-weight: bold;
+  font-size: 19px;
+  font-weight: 800;
   color: #0b5b67;
+  line-height: 1.2;
 }
 
 .nav-links {
   display: flex;
   list-style: none;
-  gap: 30px;
+  gap: 28px;
 }
 
 .nav-links a {
   text-decoration: none;
-  color: #555;
-  font-weight: 500;
-  transition: 0.3s;
+  color: #444;
+  font-weight: 600;
+  font-size: 15px;
+  transition: color 0.3s ease;
+  white-space: nowrap;
 }
 
 .nav-links a:hover,
@@ -71,105 +84,147 @@ body {
 
 .auth-buttons {
   display: flex;
+  flex-shrink: 0;
 }
 
 .btn-contact {
   background: #ff6b35;
   color: white;
   border: none;
-  padding: 10px 22px;
-  border-radius: 8px;
-  font-weight: bold;
+  padding: 11px 22px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
   cursor: pointer;
-  transition: 0.3s;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.2);
+}
+
+.btn-contact:hover {
+  background: #e85a25;
+  transform: translateY(-1px);
 }
 
 /* --- Mobile Menu Toggle Icon --- */
 .menu-toggle {
   display: none;
-  font-size: 28px;
+  font-size: 24px;
   cursor: pointer;
   color: #0b5b67;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #f0f8f8;
   position: relative;
-  z-index: 3100; /* আইকন মেনুর উপরে থাকবে */
+  z-index: 3100;
+  flex-shrink: 0;
 }
 
 /* ===============================
    RESPONSIVE NAVBAR
 ================================ */
 
-/* Tablet */
-@media (max-width: 992px) {
+/* Small Laptop (1120px) */
+@media (max-width: 1120px) {
   .nav-links {
-    gap: 20px;
+    gap: 18px;
   }
 
   .logo span {
-    font-size: 18px;
+    font-size: 17px;
   }
 }
 
-/* Mobile */
-@media (max-width: 768px) {
-  /* hamburger icon show */
-  .menu-toggle {
-    display: block;
+/* Tablet & Mobile (960px থেকে নিচে হ্যামবার্গার মেনু চালু হবে যাতে নাম ভেঙে না যায়) */
+@media (max-width: 960px) {
+  .container {
+    width: 94%;
   }
 
-  /* contact button hide (optional) */
+  .menu-toggle {
+    display: flex;
+  }
+
   .auth-buttons {
     display: none;
   }
 
-  /* mobile menu style */
   .nav-links {
     position: fixed;
-    top: 50px;
+    top: 72px; /* Navbar-এর ঠিক নিচ থেকে শুরু হবে */
     left: -100%;
     width: 100%;
-    height: calc(100vh - 70px);
-
+    height: calc(100vh - 72px);
     background: #ffffff;
-
     flex-direction: column;
     align-items: center;
-    justify-content: start;
-
-    gap: 25px;
-    padding-top: 40px;
-
-    transition: 0.4s ease;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 35px 20px;
+    border-top: 1px solid #f0f4f5;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+    transition: left 0.35s ease;
     z-index: 2000;
   }
 
-  /* active হলে menu slide করবে */
   .nav-links.active {
     left: 0;
   }
 
   .nav-links li {
     width: 100%;
+    max-width: 320px;
     text-align: center;
   }
 
   .nav-links a {
-    font-size: 18px;
+    font-size: 17px;
     display: block;
-    padding: 12px 0;
+    padding: 14px 20px;
+    border-radius: 12px;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    background: #f2f9f9;
   }
 }
 
-/* Small Mobile */
+/* Small Mobile (480px) */
 @media (max-width: 480px) {
-  .logo img {
-    width: 40px;
-  }
-
-  .logo span {
-    font-size: 16px;
+  .container {
+    width: 95%;
   }
 
   .navbar {
-    padding: 12px 4%;
+    padding: 12px 3%;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .logo {
+    gap: 8px;
+  }
+
+  .logo img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .logo span {
+    font-size: 14.5px;
+  }
+
+  .menu-toggle {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+
+  .nav-links {
+    top: 64px;
+    height: calc(100vh - 64px);
   }
 }

@@ -1,3 +1,6 @@
+/* ===============================
+   COURSES / CATEGORY SECTION
+================================ */
 .category-section {
   padding: 80px 20px;
   text-align: center;
@@ -5,117 +8,138 @@
 }
 
 .category-header h2 {
-  font-size: 32px;
-  color: #0d4e5c;
-  margin-bottom: 15px;
+  font-size: clamp(24px, 3.2vw, 36px);
+  color: #0b5b67; /* Hero ও Features সেকশনের সাথে কালার ম্যাচ করা হলো */
+  margin-bottom: 16px;
+  font-weight: 800;
 }
 
 .category-header h2 span {
-  border-bottom: 3px solid #ff6633;
-  padding-bottom: 5px;
+  border-bottom: 3px solid #ff6b35;
+  padding-bottom: 4px;
 }
 
 .category-header p {
-  color: #777;
+  color: #666;
   max-width: 600px;
-  margin: 0 auto 50px;
+  margin: 0 auto 50px auto;
   line-height: 1.6;
+  font-size: clamp(14px, 1.2vw, 16px);
 }
 
+/* Flexbox-এর বদলে Grid ব্যবহার করলে সব কার্ডের হাইট ও উইডথ সমান থাকে */
 .category-grid {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  flex-wrap: wrap;
-  max-width: 1300px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
 .category-card {
   background: #fff;
-  padding: 40px 20px;
+  padding: 38px 22px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-  border-radius: 15px;
-  width: 260px;
+  border: 1px solid #f0f4f5;
+  border-radius: 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
   transition: all 0.3s ease;
 }
 
-/* শ্যাডো ইফেক্টটি ছবির মতো করার জন্য */
 .category-card:hover {
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
-  transform: translateY(-5px);
+  box-shadow: 0 18px 38px rgba(11, 91, 103, 0.1);
+  border-color: #d2e9e9;
+  transform: translateY(-6px);
 }
 
 .icon-box {
-  width: 60px;
-  height: 60px;
+  width: 66px;
+  height: 66px;
   border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 24px;
-  margin-bottom: 20px;
+  font-size: 26px;
+  margin-bottom: 22px;
+  transition: transform 0.3s ease;
+}
+
+.category-card:hover .icon-box {
+  transform: scale(1.08);
 }
 
 .icon-box i {
-  color: #0d4e5c;
+  color: #0b5b67;
 }
 
-/* আইকন ব্যাকগ্রাউন্ড কালারগুলো ছবির মতো */
+/* আইকন ব্যাকগ্রাউন্ড কালার */
 .beauty-bg {
   background-color: #e0f2fe;
 }
 .medical-bg {
-  background-color: #f0fdf4;
+  background-color: #dcfce7;
 }
 .sports-bg {
   background-color: #fef3c7;
 }
 .nutrition-bg {
-  background-color: #fef2f2;
+  background-color: #fee2e2;
 }
 
 .category-card h3 {
-  color: #0d4e5c;
-  margin-bottom: 15px;
+  color: #0b5b67;
+  margin-bottom: 12px;
   font-size: 20px;
+  font-weight: 700;
 }
 
 .category-card p {
-  color: #888;
+  color: #666;
   font-size: 14px;
-  line-height: 1.5;
-  margin-bottom: 25px;
+  line-height: 1.6;
+  margin-bottom: 26px;
 }
 
-.btn-more {
+/* বাটনগুলো সব কার্ডের একদম নিচে সমান লাইনে থাকবে */
+.category-card .btn-more {
+  margin-top: auto;
   background: #fff;
-  border: 1px solid #eee;
-  color: #0d4e5c;
-  padding: 8px 25px;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 14px;
-  transition: 0.3s;
-}
-
-.btn-more:hover {
-  background: #f8f8f8;
-}
-
-/* অ্যাক্টিভ কার্ডের অরেঞ্জ বাটন */
-.btn-explore {
-  background: #ff6633;
-  color: #fff;
-  border: none;
-  padding: 12px 25px;
+  border: 1.5px solid #e2e8f0;
+  color: #0b5b67;
+  padding: 10px 26px;
   border-radius: 8px;
   cursor: pointer;
-  font-weight: bold;
-  box-shadow: 0 5px 15px rgba(255, 102, 51, 0.3);
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.category-card .btn-more:hover {
+  background: #0b5b67;
+  border-color: #0b5b67;
+  color: #fff;
+}
+
+/* Hero সেকশনের .btn-explore যাতে নষ্ট না হয় তাই এখানে .category-card যোগ করা হলো */
+.category-card .btn-explore {
+  margin-top: auto;
+  background: #ff6b35;
+  color: #fff;
+  border: none;
+  padding: 11px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(255, 107, 53, 0.25);
+  transition: all 0.3s ease;
+}
+
+.category-card .btn-explore:hover {
+  background: #e85a25;
+  transform: translateY(-2px);
 }
 
 .view-all-container {
@@ -123,31 +147,46 @@
 }
 
 .btn-view-all {
-  font-weight: bold;
+  font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.5px;
   background: none;
-  border: 1px solid #0d4e5c;
-  color: #0d4e5c;
-  padding: 10px 40px;
-  border-radius: 8px;
+  border: 2px solid #0b5b67;
+  color: #0b5b67;
+  padding: 12px 36px;
+  border-radius: 10px;
   cursor: pointer;
   font-size: 14px;
-  transition: 0.3s;
+  transition: all 0.3s ease;
 }
 
 .btn-view-all:hover {
-  background: #0d4e5c;
+  background: #0b5b67;
   color: #fff;
+  transform: translateY(-2px);
 }
 
 /* ===============================
    CATEGORY RESPONSIVE
 ================================ */
 
-/* ---------- Large Tablet ---------- */
-@media (max-width: 1024px) {
-  .category-header h2 {
-    font-size: 28px;
+/* ---------- Small Laptop & Large Tablet (1100px) ---------- */
+@media (max-width: 1100px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr); /* ২x২ গ্রিডে সমানভাবে বসবে */
+    max-width: 720px;
+    gap: 22px;
+  }
+}
+
+/* ---------- Tablet (768px) ---------- */
+@media (max-width: 768px) {
+  .category-section {
+    padding: 60px 16px;
+  }
+
+  .category-header p {
+    margin-bottom: 35px;
   }
 
   .category-grid {
@@ -155,70 +194,51 @@
   }
 
   .category-card {
-    width: 45%;
-    max-width: 320px;
-  }
-}
-
-/* ---------- Tablet ---------- */
-@media (max-width: 768px) {
-  .category-section {
-    padding: 60px 0;
-  }
-
-  .category-header p {
-    margin-bottom: 40px;
-    font-size: 15px;
-  }
-
-  .category-card {
-    width: 48%;
-    padding: 35px 20px;
+    padding: 32px 18px;
+    border-radius: 16px;
   }
 
   .icon-box {
-    width: 55px;
-    height: 55px;
+    width: 58px;
+    height: 58px;
     font-size: 22px;
+    margin-bottom: 18px;
   }
 }
 
-/* ---------- Mobile ---------- */
-@media (max-width: 480px) {
-  .category-header h2 {
-    font-size: 24px;
-  }
-
-  .category-header p {
-    font-size: 14px;
+/* ---------- Mobile (540px) ---------- */
+@media (max-width: 540px) {
+  .category-section {
+    padding: 50px 12px;
   }
 
   .category-grid {
-    flex-direction: column;
-    align-items: center;
+    grid-template-columns: 1fr; /* মোবাইলে ১ কলাম */
+    max-width: 360px;
+    gap: 16px;
   }
 
   .category-card {
-    width: 100%;
-    max-width: 320px;
-    padding: 30px 18px;
+    padding: 28px 20px;
   }
 
   .category-card h3 {
     font-size: 18px;
   }
 
-  .category-card p {
-    font-size: 13px;
+  .category-card .btn-explore,
+  .category-card .btn-more {
+    width: 100%;
+    padding: 12px 20px;
   }
 
-  .btn-explore,
-  .btn-more {
-    width: 100%;
+  .view-all-container {
+    margin-top: 35px;
   }
 
   .btn-view-all {
     width: 100%;
-    max-width: 250px;
+    max-width: 280px;
+    padding: 12px 24px;
   }
 }
